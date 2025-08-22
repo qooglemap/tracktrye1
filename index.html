@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPS Location Print</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h2>GPS Location Printer</h2>
+  <button onclick="getLocation()">Get Location</button>
+  <div id="output"></div>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
+      } else {
+        document.getElementById("output").innerText =
+          "Geolocation is not supported by this browser.";
+      }
+    }
+
+    function successCallback(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      document.getElementById("output").innerText =
+        "Your Location:\nLatitude: " + lat + "\nLongitude: " + lon;
+    }
+
+    function errorCallback(error) {
+      document.getElementById("output").innerText =
+        "Error getting location: " + error.message;
+    }
+  </script>
+</body>
+</html>
